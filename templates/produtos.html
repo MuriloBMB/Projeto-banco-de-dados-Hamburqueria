@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamburgueria - Itens do cardápio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <h1>🍔 Hamburgueria</h1>
+      <form method="post" action="{{ url_for('sair') }}" class="sair">
+        {{ usuario.nome }}<button>Sair</button>
+      </form>
+    </div>
+    <nav>
+      <a href="{{ url_for('pedidos_pagina') }}">Histórico de pedidos</a>
+      <a href="{{ url_for('produtos_pagina') }}" class="ativo">Itens do cardápio</a>
+    </nav>
+  </header>
+
+  <main>
+    {% for categoria, texto in get_flashed_messages(with_categories=true) %}
+    <div class="aviso {{ categoria }}">{{ texto }}</div>
+    {% endfor %}
+
+    <!-- produto vem preenchido quando o admin clica em "Editar"; senão é um item novo. -->
+    <div class="cartao">
+      {% if produto %}
+      <h2>Editar item</h2>
+      {% else %}
+      <h2>Novo item</h2>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('salvar_produto') }}" class="campos">
+        {% if produto %}
+        <!-- Ao editar, o código (chave primária) não muda. -->
+        <input type="hidden" name="editando" value="1">
+        <label>Código<input name="codigo" value="{{ produto[0] }}" readonly></label>
+        <label>Nome<input name="nome" value="{{ produto[1] }}" required></label>
+        <label>Descrição<input name="descricao" value="{{ produto[2] }}" required></label>
+        <label>Preço (R$)<input name="preco" type="number" step="0.01" min="0" value="{{ produto[3] }}" required></label>
+        <div class="botoes">
+          <button>Salvar</button>
+          <a class="btn sec" href="{{ url_for('produtos_pagina') }}">Cancelar</a>
+        </div>
+        {% else %}
+        <label>Código<input name="codigo" required></label>
+        <label>Nome<input name="nome" required></label>
+        <label>Descrição<input name="descricao" required></label>
+        <label>Preço (R$)<input name="preco" type="number" step="0.01" min="0" required></label>
+        <div class="botoes">
+          <button>Salvar</button>
+        </div>
+        {% endif %}
+      </form>
+    </div>
+
+    <div class="cartao">
+      <h2>Itens do cardápio</h2>
+
+      <form method="get" action="{{ url_for('produtos_pagina') }}" class="busca">
+        <input type="search" name="busca" value="{{ busca }}" placeholder="Buscar…">
+        <button>Buscar</button>
+        {% if busca %}<a class="btn sec" href="{{ url_for('produtos_pagina') }}">Limpar</a>{% endif %}
+      </form>
+
+      {% if produtos %}
+      <div class="rolagem">
+        <table>
+          <tr><th>Código</th><th>Nome</th><th>Descrição</th><th>Preço</th><th></th></tr>
+          {% for codigo, nome, descricao, preco in produtos %}
+          <tr>
+            <td>{{ codigo }}</td>
+            <td>{{ nome }}</td>
+            <td>{{ descricao }}</td>
+            <td>{{ preco | dinheiro }}</td>
+            <td class="acoes">
+              <a class="btn sec pequeno" href="{{ url_for('produtos_pagina', editar=codigo) }}">Editar</a>
+              <form method="post" action="{{ url_for('excluir_produto') }}" onsubmit="return confirm('Excluir este item?')">
+                <input type="hidden" name="codigo" value="{{ codigo }}">
+                <button class="perigo pequeno">Excluir</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+      {% else %}
+      <p class="vazio">Nenhum item encontrado.</p>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* Base */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #fdf6ee; color: #2b1d14; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+h2 { margin: 0 0 16px; font-size: 18px; }
+.cartao { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.suave { color: #6b7a77; font-size: 13px; }
+.vazio { color: #6b7a77; margin: 0; }
+.aviso { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; }
+.erro { background: #fee2e2; color: #991b1b; }
+.ok { background: #dcfce7; color: #166534; }
+
+/* Cabeçalho e menu */
+header { background: #c2410c; color: white; padding: 18px 24px 0; }
+.topo { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; }
+.topo h1 { margin: 0; font-size: 24px; }
+form.sair { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+form.sair button { background: #9a3412; padding: 6px 14px; }
+nav { display: flex; gap: 4px; }
+nav a { color: #ffedd5; text-decoration: none; padding: 10px 16px; border-radius: 8px 8px 0 0; }
+nav a:hover { background: #9a3412; }
+nav a.ativo { background: #fdf6ee; color: #c2410c; font-weight: 600; }
+
+/* Formulários e botões */
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+input { padding: 9px 10px; border: 1px solid #cbd5d1; border-radius: 8px; font: inherit; font-weight: 400; }
+input:focus { outline: 2px solid #fdba74; border-color: #c2410c; }
+input[readonly] { background: #eef2f1; color: #6b7a77; }
+form.campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+form.empilhado { display: flex; flex-direction: column; gap: 14px; }
+.botoes { grid-column: 1 / -1; display: flex; gap: 10px; }
+.busca { display: flex; gap: 8px; margin-bottom: 16px; }
+.busca input { flex: 1; max-width: 360px; }
+button, .btn { background: #c2410c; color: white; border: 0; border-radius: 8px; padding: 9px 18px;
+               font: inherit; cursor: pointer; text-decoration: none; }
+button:hover, .btn:hover { background: #9a3412; }
+.btn.sec { background: #e2e8e6; color: #2b1d14; }
+.pequeno { padding: 5px 10px; font-size: 13px; }
+button.perigo { background: #dc2626; }
+button.grande { width: 100%; padding: 14px; font-size: 16px; font-weight: 600; }
+
+/* Tabelas */
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 12px; text-transform: uppercase; color: #5b6b68; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e5ecea; }
+th, td.acoes, td b, td .suave { white-space: nowrap; }
+td.itens { white-space: pre-line; }
+td .suave { display: block; }
+td.acoes { text-align: right; }
+td.acoes form { display: inline; }
+
+/* Duas colunas (login; cardápio + resumo) */
+.lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.lado-a-lado.com-resumo { grid-template-columns: 1fr 320px; }
+.lado-a-lado .cartao { margin-bottom: 0; }
+@media (max-width: 800px) { .lado-a-lado, .lado-a-lado.com-resumo { grid-template-columns: 1fr; } }
+
+/* Cardápio */
+.cardapio { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.cardapio .item { display: flex; flex-direction: column; gap: 4px; padding: 14px;
+                  border: 1px solid #e5ecea; border-radius: 10px; }
+.cardapio .preco { margin-top: auto; color: #c2410c; font-weight: 700; }
+.cardapio .item button { margin-top: 8px; }
+
+/* Resumo do pedido */
+.resumo { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 18px; }
+.resumo h2 { margin: 0; }
+.valor-total { font-size: 32px; font-weight: 700; color: #c2410c; }
+.linha-resumo { display: grid; grid-template-columns: auto 1fr 32px; gap: 6px 10px; align-items: center;
+                padding: 10px 0; border-bottom: 1px solid #e5ecea; }
+.linha-resumo .nome { grid-column: 1 / -1; font-weight: 600; }
+.linha-resumo .sub { text-align: right; }
+.qtd { display: flex; gap: 4px; }
+.qtd button { background: #e2e8e6; color: #2b1d14; padding: 0; width: 34px; height: 38px; font-size: 18px; }
+.qtd input { width: 56px; text-align: center; padding: 9px 4px; -moz-appearance: textfield; }
+.qtd input::-webkit-inner-spin-button { display: none; }
+button.remover { background: transparent; color: #9aa8a5; padding: 0; width: 32px; height: 32px; font-size: 20px; }
+button.remover:hover { background: #fee2e2; color: #dc2626; }

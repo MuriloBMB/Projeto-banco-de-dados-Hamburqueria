@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamburgueria - Pedidos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <h1>🍔 Hamburgueria</h1>
+      <form method="post" action="{{ url_for('sair') }}" class="sair">
+        {{ usuario.nome }}<button>Sair</button>
+      </form>
+    </div>
+    <nav>
+      <a href="{{ url_for('pedidos_pagina') }}" class="ativo">Histórico de pedidos</a>
+      <a href="{{ url_for('produtos_pagina') }}">Itens do cardápio</a>
+    </nav>
+  </header>
+
+  <main>
+    {% for categoria, texto in get_flashed_messages(with_categories=true) %}
+    <div class="aviso {{ categoria }}">{{ texto }}</div>
+    {% endfor %}
+
+    <div class="cartao">
+      <h2>Histórico de pedidos</h2>
+
+      <form method="get" action="{{ url_for('pedidos_pagina') }}" class="busca">
+        <input type="search" name="busca" value="{{ busca }}" placeholder="Buscar…">
+        <button>Buscar</button>
+        {% if busca %}<a class="btn sec" href="{{ url_for('pedidos_pagina') }}">Limpar</a>{% endif %}
+      </form>
+
+      {% if pedidos %}
+      <div class="rolagem">
+        <table>
+          <tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Entregar em</th><th>Itens</th><th>Total</th></tr>
+          {% for numero, data, cliente, telefone, endereco, itens, total in pedidos %}
+          <tr>
+            <td>#{{ numero }}</td>
+            <td>{{ data.strftime("%d/%m/%Y") }}</td>
+            <td>{{ cliente }}<span class="suave">{{ telefone }}</span></td>
+            <td>{{ endereco }}</td>
+            <td class="itens">{{ itens }}</td>
+            <td><b>{{ total | dinheiro }}</b></td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+      {% else %}
+      <p class="vazio">Nenhum pedido encontrado.</p>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

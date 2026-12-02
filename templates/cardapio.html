@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hamburgueria - Cardápio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header>
+    <div class="topo">
+      <h1>🍔 Hamburgueria</h1>
+      <form method="post" action="{{ url_for('sair') }}" class="sair">
+        {{ usuario.nome }}<button>Sair</button>
+      </form>
+    </div>
+    <nav>
+      <a href="{{ url_for('cardapio') }}" class="ativo">Cardápio</a>
+    </nav>
+  </header>
+
+  <main>
+    {% for categoria, texto in get_flashed_messages(with_categories=true) %}
+    <div class="aviso {{ categoria }}">{{ texto }}</div>
+    {% endfor %}
+
+    {% if not itens %}
+    <div class="cartao">
+      <h2>Cardápio</h2>
+      <p class="vazio">O cardápio ainda está vazio.</p>
+    </div>
+    {% else %}
+    <form method="post" action="{{ url_for('finalizar_compra') }}" id="pedido" class="lado-a-lado com-resumo">
+      <div class="cartao">
+        <h2>Cardápio</h2>
+        <div class="cardapio">
+          {% for codigo, nome, descricao, preco in itens %}
+          <div class="item">
+            <b>{{ nome }}</b>
+            <span class="suave">{{ descricao }}</span>
+            <span class="preco">{{ preco | dinheiro }}</span>
+            <button type="button" data-codigo="{{ codigo }}" data-nome="{{ nome }}" data-preco="{{ preco }}">+ Adicionar</button>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="cartao resumo">
+        <h2>Resumo</h2>
+        <div id="itens"><p class="vazio" id="vazio">Nenhum item ainda.</p></div>
+        <div>
+          <span class="suave"><span id="unidades">0</span> unidade(s)</span>
+          <div class="valor-total" id="total">R$ 0,00</div>
+        </div>
+        <button class="grande">Finalizar compra</button>
+      </div>
+    </form>
+
+    <!-- Modelo de uma linha do resumo; o carrinho.js copia ele a cada item adicionado. -->
+    <template id="modelo">
+      <div class="linha-resumo">
+        <input type="hidden" name="produto">
+        <span class="nome"></span>
+        <div class="qtd">
+          <button type="button" data-passo="-1">−</button>
+          <input name="quantidade" type="number" min="1" value="1">
+          <button type="button" data-passo="1">+</button>
+        </div>
+        <b class="sub"></b>
+        <button type="button" class="remover" title="Remover item">×</button>
+      </div>
+    </template>
+
+    <script src="{{ url_for('static', filename='carrinho.js') }}"></script>
+    {% endif %}
+  </main>
+</body>
+</html>
