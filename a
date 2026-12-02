@@ -1,6 +1,0 @@
-& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -d hamburgueria
-
-SELECT * FROM clientes;
-SELECT * FROM produtos;
-SELECT * FROM pedidos;
-SELECT * FROM itens_pedido;

@@ -1,3 +1,29 @@
-.venv/
-__pycache__/
+# Senhas e configuração local (nunca enviar)
 .env
+.env.*
+!.env.exemplo
+*.pem
+*.key
+
+# Ambiente Python e arquivos gerados
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Cópias e exportações do banco (podem ter dados reais de clientes)
+*.dump
+*.backup
+*.bak
+*.db
+*.sqlite
+
+# Arquivos do sistema e do editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/settings.json
+*.log
+
+# Rascunhos locais
+a
